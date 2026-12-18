@@ -1,5 +1,7 @@
 # OpsPulse — Project Overview
 
+**Project Ownership & Attribution:** Owned, architected, integrated, reviewed, and submitted by the OpsPulse Project Developer. Built with transparent AI assistance: **Frigga Code0** generated the initial authentication baseline (subsequently repaired), and **Antigravity** assisted with downstream feature implementation, debugging, testing, and documentation (see [CODE0_EVALUATION.md](./CODE0_EVALUATION.md)).
+
 ## 1. Background and Motivation
 
 Modern DevOps teams manage interdependent microservices across development, staging, and production environments. When a failure occurs—such as cache saturation, connection-pool exhaustion, or a faulty release—operators routinely switch between health dashboards, incident trackers, runbook documentation, approval chats, and audit logs. Manual context switching increases Mean Time to Resolve (MTTR), while unguarded automation scripts introduce the risk of executing destructive changes (such as traffic drains or rollbacks) without evidence or peer review.

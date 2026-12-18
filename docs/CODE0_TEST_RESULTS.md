@@ -1,13 +1,15 @@
-# Code0 vs. Antigravity Test Results — OpsPulse
+# Code0 Baseline vs. Subsequent Test Results — OpsPulse
 
+**Project Developer:** OpsPulse Project Developer (ownership, review, and submission)\
+**AI Assistance:** Frigga Code0 (unverified initial baseline); Antigravity (subsequent AI-assisted fixes, tests, and documentation)\
 **Evaluation Date:** 2026-12-18\
-**Attribution Rule:** **Zero passing test results in this repository can be attributed to Code0.** No successful test execution evidence for Code0's unmodified output was recovered, and Antigravity's downstream passing suites (`15/15`, `21/21`, `60/60`, and `62/62`) occurred only after Antigravity repaired all P0–P3 defects and built the subsequent backend/frontend suites.
+**Attribution Rule:** **Zero passing test results in this repository can be attributed to Code0.** No successful test execution evidence for Code0's unmodified output was recovered, and subsequent passing suites (`15/15`, `21/21`, `60/60`, and `62/62`) occurred only after P0–P3 defects were repaired and downstream backend/frontend suites were built with Antigravity AI assistance under developer review.
 
 ---
 
 ## 1. Code0 Unmodified Output — Pre-Edit Audit Probes
 
-Before modifying any files, Antigravity ran read-only inspections and isolated runtime checks directly against Code0's code on disk:
+Before modifying any files, pre-edit read-only inspections and isolated runtime checks were run directly against Code0's code on disk:
 
 | Target Checked | Audit Check / Method | Observed Result on Code0 Baseline |
 | :--- | :--- | :--- |
@@ -21,11 +23,11 @@ Before modifying any files, Antigravity ran read-only inspections and isolated r
 | **`server/tests/auth.test.js` (original 390-line script)** | Static audit only (**intentionally NOT executed**) | **Not executed because `setupDatabase()` and `teardownDatabase()` called `await User.deleteMany({})` directly against `process.env.MONGO_URI` with no `opspulse_test` guard.** Inspection confirmed broken custom `expect` (missing `.not`, flawed `toContain` and `toHaveProperty`), password double-hashing (`bcrypt.hash` + `User` pre-save hook once fixed), `@oppsulse.com`, and no HTTP `authorize()` RBAC test. |
 
 ### Clarification on Potentially Destructive Teardown Code
-Code0's `server/tests/auth.test.js` placed unguarded `await User.deleteMany({})` calls in both `setupDatabase()` and `teardownDatabase()` using `process.env.MONGO_URI || 'mongodb://localhost:27017/ops_pulse_test'`. **Because Antigravity audited before executing, that unguarded teardown script was never run by Antigravity**, and there is no evidence it executed prior to Antigravity's arrival (existing database connectivity remained intact).
+Code0's `server/tests/auth.test.js` placed unguarded `await User.deleteMany({})` calls in both `setupDatabase()` and `teardownDatabase()` using `process.env.MONGO_URI || 'mongodb://localhost:27017/ops_pulse_test'`. **Because pre-edit auditing occurred before execution, that unguarded teardown script was never run during subsequent sessions**, and there is no evidence it executed prior to Code0 handover (existing database connectivity remained intact).
 
 ---
 
-## 2. Antigravity Auth Repairs — Staged Verification
+## 2. Post-Repair Auth Verification — Staged Results (Antigravity-Assisted)
 
 ### 2.1 Immediately After P0–P3 Repairs (No `TEST_MONGO_URI` Configured Yet)
 - **Command:** `npm --prefix server test` (`node --test tests/*.test.js`)
@@ -41,7 +43,7 @@ Code0's `server/tests/auth.test.js` placed unguarded `await User.deleteMany({})`
 
 ## 3. Cumulative Current Backend Test Progression (`opspulse_test`)
 
-All suites below were authored or rewritten by **Antigravity** and run sequentially via `npm --prefix server test` (`node --test --test-concurrency=1 tests/*.test.js`):
+All suites below were implemented or rewritten with **Antigravity AI assistance** under project developer direction and run sequentially via `npm --prefix server test` (`node --test --test-concurrency=1 tests/*.test.js`):
 
 ### Reconciliation: `60 / 60` -> `62 / 62`
 Before the `auditLogger.js` ObjectId metadata serialization fix, the sequential backend test suite passed **60 / 60 tests across 12 suites**. Adding **2 regression tests** in `server/tests/auditAndUsers.test.js` (1 non-DB unit test for `sanitizeMetadata` + 1 `opspulse_test` HTTP integration test verifying `GET /api/v1/audit-logs` returns 24-hex string IDs) increased the verified total from **60** to **62**.
@@ -50,17 +52,17 @@ Before the `auditLogger.js` ObjectId metadata serialization fix, the sequential 
 
 | Test File | Suites | Non-DB Tests Passed | `opspulse_test` DB Tests Passed | Total Passed | Authorship |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `server/tests/approvalEscalation.test.js` | 2 (Suites 1–2) | 2 | 3 | **5** | Antigravity |
-| `server/tests/auditAndUsers.test.js` | 2 (Suites 3–4) | 4 *(3 prior + 1 ObjectId regression)* | 4 *(3 prior + 1 ObjectId regression)* | **8** | Antigravity |
-| `server/tests/auth.test.js` | 2 (Suites 5–6) | 16 *(incl. rate-limit exclusion tests)* | 6 | **22** | Rewritten by Antigravity from Code0 baseline |
-| `server/tests/incidents.test.js` | 2 (Suites 7–8) | 4 | 4 | **8** | Antigravity |
-| `server/tests/remediations.test.js` | 2 (Suites 9–10) | 4 | 6 | **10** | Antigravity |
-| `server/tests/services.test.js` | 2 (Suites 11–12) | 3 | 6 | **9** | Antigravity |
-| **Total** | **12** | **33** | **29** | **62 / 62** | **Antigravity** |
+| `server/tests/approvalEscalation.test.js` | 2 (Suites 1–2) | 2 | 3 | **5** | Developer + Antigravity |
+| `server/tests/auditAndUsers.test.js` | 2 (Suites 3–4) | 4 *(3 prior + 1 ObjectId regression)* | 4 *(3 prior + 1 ObjectId regression)* | **8** | Developer + Antigravity |
+| `server/tests/auth.test.js` | 2 (Suites 5–6) | 16 *(incl. rate-limit exclusion tests)* | 6 | **22** | Rewritten from Code0 baseline (Antigravity-assisted) |
+| `server/tests/incidents.test.js` | 2 (Suites 7–8) | 4 | 4 | **8** | Developer + Antigravity |
+| `server/tests/remediations.test.js` | 2 (Suites 9–10) | 4 | 6 | **10** | Developer + Antigravity |
+| `server/tests/services.test.js` | 2 (Suites 11–12) | 3 | 6 | **9** | Developer + Antigravity |
+| **Total** | **12** | **33** | **29** | **62 / 62** | **Developer + Antigravity** |
 
 ---
 
-## 4. Antigravity Frontend Verification Scope Summary
+## 4. Frontend Verification Scope Summary (Antigravity-Assisted)
 
 - **Production Build (`client/` `npm run build` -> `tsc -b && vite build`):** Passed with `0` TypeScript/bundle errors across every implemented page (`LandingPage`, `LoginPage`, `DashboardPage`, `ServicesPage`, `IncidentPage`, `EscalationsPage`, `RemediationsPage`, `AuditLogsPage`).
 - **Live Browser QA (`Chrome` via Chrome DevTools):** Verified desktop and mobile (`390x844`) responsive rendering, role-based access controls (`admin`, `operator`, `viewer`), CRUD/simulation/remediation/escalation workflows, `/audit-logs` pagination/filtering/redaction, and `LoginPage` `Back to home` navigation.

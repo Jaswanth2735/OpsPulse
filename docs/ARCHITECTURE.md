@@ -1,5 +1,7 @@
 # OpsPulse — System Architecture
 
+**Project Ownership & Attribution:** Owned, architected, integrated, and reviewed by the OpsPulse Project Developer, with transparent AI assistance from **Frigga Code0** (initial authentication baseline) and **Antigravity** (subsequent implementation, repairs, verification, and documentation; see [CODE0_EVALUATION.md](./CODE0_EVALUATION.md)).
+
 > **Runtime Disclaimer:** OpsPulse is an educational/development MERN platform and is not hardened for production deployment. All remediation actions execute inside an in-process simulated adapter (`server/src/services/remediationAdapter.js`) that modifies MongoDB state only and never invokes shell commands or external infrastructure APIs.
 
 ---
